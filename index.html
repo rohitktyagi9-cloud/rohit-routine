@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Rohit Routine</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <!-- Optional when you add icons -->
+  <!-- <link rel="apple-touch-icon" href="icons/icon-192.png"> -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0B1220;
+      --card:#0f1730;
+      --card2:#101c36;
+      --text:#EAF0FF;
+      --muted:#A7B3D6;
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 14px 50px rgba(0,0,0,.38);
+      --radius: 18px;
+
+      --accent:#7C5CFF;
+      --accent2:#20D3FF;
+      --good:#38D27A;
+      --warn:#FFB020;
+      --bad:#FF4D6D;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 10% 10%, rgba(124,92,255,.22), transparent 60%),
+        radial-gradient(1000px 800px at 90% 20%, rgba(32,211,255,.16), transparent 60%),
+        radial-gradient(1200px 900px at 50% 95%, rgba(56,210,122,.12), transparent 60%),
+        var(--bg);
+      padding: 16px 14px calc(86px + env(safe-area-inset-bottom));
+    }
+    .app{max-width: 650px; margin:0 auto;}
+    .header{
+      display:flex; justify-content:space-between; gap:10px; align-items:flex-start;
+      margin: 6px 0 12px;
+    }
+    .title{font-size: 22px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1;}
+    .subtitle{margin-top: 6px; color: var(--muted); font-size: 13px; line-height: 1.45;}
+    .chipRow{display:flex; gap: 8px; flex-wrap: wrap; justify-content:flex-end;}
+    .chip{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 20px rgba(0,0,0,.18);
+      cursor:pointer; user-select:none;
+      transition: transform .06s ease;
+    }
+    .chip:active{ transform: scale(.98); }
+    .chip.primary{
+      background: linear-gradient(135deg, rgba(124,92,255,.40), rgba(32,211,255,.16));
+      border-color: rgba(124,92,255,.35);
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin: 12px 0;
+    }
+    h2{
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.92);
+    }
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+    .btn{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor:pointer;
+      transition: transform .06s ease, border-color .2s ease;
+    }
+    .btn:active{ transform: scale(.99); }
+    .btn.active{
+      background: linear-gradient(135deg, rgba(124,92,255,.45), rgba(32,211,255,.18));
+      border-color: rgba(124,92,255,.35);
+    }
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      font-size: 12px;
+      color: rgba(255,255,255,.88);
+      margin-right: 8px;
+      margin-top: 6px;
+    }
+    .grid2{display:grid; grid-template-columns: 1fr 1fr; gap:10px;}
+    .metric{
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(15,23,48,.55);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .metric .label{color: var(--muted); font-size: 12px;}
+    .metric .value{margin-top: 6px; font-size: 18px; font-weight: 900; letter-spacing:-0.02em;}
+    .barRow{display:flex; gap:10px; align-items:center; margin-top: 10px;}
+    .bar{flex:1; height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow:hidden; border: 1px solid rgba(255,255,255,.10);}
+    .bar>div{height:100%; width:0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .2s ease;}
+    .barLabel{width: 108px; text-align:right; font-size: 12px; color: var(--muted);}
+    .tiny{font-size: 12px; color: var(--muted); line-height: 1.45;}
+    .divider{height:1px; background: rgba(255,255,255,.10); margin: 12px 0;}
+    .fieldRow{display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top: 10px;}
+    .field{
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .field label{display:block; font-size: 11px; color: var(--muted); margin-bottom: 6px;}
+    .field input, .field select{
+      width:100%;
+      border:none; outline:none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .timeline{display:flex; flex-direction:column; gap: 10px; margin-top: 10px;}
+    .step{
+      display:flex; gap: 12px; align-items:flex-start;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(15,23,48,.55);
+    }
+    .check{
+      width: 22px; height:22px; border-radius: 7px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; user-select:none;
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+    .check.checked{
+      background: rgba(56,210,122,.18);
+      border-color: rgba(56,210,122,.55);
+    }
+    .check svg{opacity:0;}
+    .check.checked svg{opacity:1;}
+    .stepMain{flex:1;}
+    .timeRow{display:flex; justify-content:space-between; gap:10px;}
+    .time{font-weight: 900; font-size: 13px; letter-spacing: .02em;}
+    .tag{
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      white-space: nowrap;
+      color: rgba(255,255,255,.88);
+    }
+    .desc{margin-top: 6px; font-size: 13px; color: rgba(255,255,255,.90); line-height: 1.4;}
+    .macro{margin-top: 8px; display:flex; gap:8px; flex-wrap:wrap;}
+    .macro .pill{margin:0;}
+    .ctaRow{display:flex; gap:10px; margin-top:10px;}
+    .nav{
+      position: fixed;
+      left:0; right:0; bottom:0;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(11,18,32,.75);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255,255,255,.10);
+    }
+    .navInner{max-width: 650px; margin:0 auto; display:flex; gap:10px;}
+    .navBtn{
+      flex:1;
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight: 900;
+      cursor:pointer;
+    }
+    .navBtn.active{
+      background: linear-gradient(135deg, rgba(124,92,255,.45), rgba(32,211,255,.18));
+      border-color: rgba(124,92,255,.35);
+    }
+    .chart{
+      width:100%;
+      height: 140px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(15,23,48,.55);
+      padding: 10px;
+      overflow:hidden;
+    }
+    .legend{display:flex; gap:10px; flex-wrap:wrap; margin-top: 8px;}
+    .dot{width:10px;height:10px;border-radius:999px;display:inline-block;margin-right:6px;}
+    .ok{background: linear-gradient(90deg, var(--accent), var(--accent2));}
+    .done{background: rgba(56,210,122,.9);}
+    .hidden{display:none;}
+  </style>
+</head>
+
+<body>
+<div class="app">
+  <div class="header">
+    <div>
+      <div class="title">Rohit Routine</div>
+      <div class="subtitle" id="headerSub"></div>
+    </div>
+    <div class="chipRow">
+      <div class="chip primary" id="todayChip"></div>
+      <div class="chip" id="resetDayBtn">Reset day</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Controls</h2>
+    <div class="row">
+      <button class="btn" id="toggleWork">Office Day</button>
+      <button class="btn" id="togglePlan">Auto Plan</button>
+      <span class="pill" id="countdownPill"></span>
+    </div>
+    <div class="divider"></div>
+    <div class="tiny">
+      Targets: <b>2,200–2,400 kcal</b> • <b>165–175g protein</b> • Lymecycline <b>2:30pm</b> • Huel Lite <b>6:30pm</b> • Bed <b>8:30pm</b> aim asleep <b>9:30pm</b>
+    </div>
+  </div>
+
+  <div class="card" id="viewHome">
+    <h2>Today</h2>
+    <div class="grid2">
+      <div class="metric"><div class="label">Protein (planned)</div><div class="value" id="proteinVal">0g</div></div>
+      <div class="metric"><div class="label">Calories (planned)</div><div class="value" id="calVal">0</div></div>
+    </div>
+
+    <div class="barRow">
+      <div class="bar"><div id="proteinBar"></div></div>
+      <div class="barLabel" id="proteinBarLabel">0 / 170g</div>
+    </div>
+    <div class="barRow">
+      <div class="bar"><div id="calBar"></div></div>
+      <div class="barLabel" id="calBarLabel">0 / 2300</div>
+    </div>
+
+    <div class="fieldRow">
+      <div class="field"><label>Lunch protein (g)</label><input type="number" id="lunchP" min="0" step="1" placeholder="50" /></div>
+      <div class="field"><label>Lunch calories</label><input type="number" id="lunchC" min="0" step="1" placeholder="700" /></div>
+      <div class="field"><label>Dinner protein (g)</label><input type="number" id="dinnerP" min="0" step="1" placeholder="50" /></div>
+      <div class="field"><label>Dinner calories</label><input type="number" id="dinnerC" min="0" step="1" placeholder="700" /></div>
+    </div>
+
+    <div class="ctaRow">
+      <button class="btn active cta" id="saveMealsBtn">Save lunch & dinner</button>
+      <button class="btn cta" id="icsBtn">iPhone alerts (.ics)</button>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+    <div class="tiny" style="margin-top:10px">
+      Reminder rule: avoid mineral supplements within 2 hours of <b>Lymecycline</b>. Keep magnesium at night.
+    </div>
+  </div>
+
+  <div class="card hidden" id="viewEstimator">
+    <h2>Protein Estimator (no beef)</h2>
+    <div class="tiny">Quick estimate for meals. Uses typical averages (not perfect). Good enough for day-to-day decisions.</div>
+
+    <div class="fieldRow" style="margin-top:12px">
+      <div class="field"><label>Food</label><select id="foodType"></select></div>
+      <div class="field"><label>Portion (grams)</label><input id="portionG" type="number" min="0" step="1" value="200" /></div>
+    </div>
+
+    <div class="ctaRow">
+      <button class="btn active cta" id="addToLunchBtn">Add to Lunch</button>
+      <button class="btn cta" id="addToDinnerBtn">Add to Dinner</button>
+    </div>
+
+    <div class="divider"></div>
+    <div class="grid2">
+      <div class="metric"><div class="label">This portion protein</div><div class="value" id="portionProtein">—</div></div>
+      <div class="metric"><div class="label">This portion calories</div><div class="value" id="portionCalories">—</div></div>
+    </div>
+  </div>
+
+  <div class="card hidden" id="viewDashboard">
+    <h2>Weekly Dashboard</h2>
+    <div class="tiny" id="dashSub"></div>
+
+    <div class="grid2" style="margin-top:12px">
+      <div class="metric"><div class="label">Days completed (7d)</div><div class="value" id="daysDone">0</div></div>
+      <div class="metric"><div class="label">Average protein (7d)</div><div class="value" id="avgProtein">0g</div></div>
+      <div class="metric"><div class="label">Average calories (7d)</div><div class="value" id="avgCalories">0</div></div>
+      <div class="metric"><div class="label">Streak</div><div class="value" id="streak">0</div></div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="chart" id="chart"></div>
+
+    <div class="legend">
+      <span class="pill"><span class="dot done"></span>Completed</span>
+      <span class="pill"><span class="dot ok"></span>Protein trend</span>
+    </div>
+  </div>
+
+  <div class="card hidden" id="viewSettings">
+    <h2>Settings</h2>
+    <div class="tiny">Heights countdown controls the Plan A → Plan B auto switch.</div>
+
+    <div class="fieldRow" style="margin-top:12px">
+      <div class="field"><label>Heights start date</label><input id="heightsStart" type="date" /></div>
+      <div class="field"><label>Heights duration (days)</label><input id="heightsDays" type="number" min="1" step="1" value="20" /></div>
+      <div class="field"><label>Targets: Protein (g)</label><input id="targetProtein" type="number" min="50" step="1" value="170" /></div>
+      <div class="field"><label>Targets: Calories</label><input id="targetCalories" type="number" min="1200" step="1" value="2300" /></div>
+    </div>
+
+    <div class="ctaRow">
+      <button class="btn active cta" id="saveSettingsBtn">Save settings</button>
+      <button class="btn cta" id="wipeAllBtn">Wipe all data</button>
+    </div>
+
+    <div class="tiny" style="margin-top:10px">
+      Note: All data is stored on your phone in localStorage (private to your device).
+    </div>
+  </div>
+
+</div>
+
+<div class="nav">
+  <div class="navInner">
+    <button class="navBtn active" data-view="Home">Today</button>
+    <button class="navBtn" data-view="Estimator">Estimator</button>
+    <button class="navBtn" data-view="Dashboard">Dashboard</button>
+    <button class="navBtn" data-view="Settings">Settings</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const KEY = "rohitRoutine_v2";
+  const DEFAULTS = {
+    workMode: "OFFICE",
+    planOverride: "AUTO",
+    heightsStart: isoToday(),
+    heightsDays: 20,
+    targetProtein: 170,
+    targetCalories: 2300,
+    targetCalMin: 2200,
+    targetCalMax: 2400,
+    lunchP: 50, lunchC: 700,
+    dinnerP: 50, dinnerC: 700,
+    checks: {},
+    done: {},
+    history: {}
+  };
+
+  const FIXED = {
+    shake:   { p: 31, c: 160 },
+    huel:    { p: 25, c: 190 },
+    collagen:{ p: 12, c: 50 }
+  };
+
+  const WORK = {
+    OFFICE: { label:"Office Day", note:"Office day: lunch ~12:00 and dinner ~5:00 provided. Keep routine consistent." },
+    WFH:    { label:"WFH Day",    note:"WFH day: mirror the same meal timings for consistent habits." }
+  };
+
+  const STEPS = {
+    A: [
+      st("06:00", "Hydrate", "500ml water.", "Hydration"),
+      st("07:00–08:00", "Gym", "Follow physio plan. Heavy compounds where safe.", "Training"),
+      st("08:30", "Post-workout", "Whey 40g powder + Creatine 5g (water only).", "Nutrition", FIXED.shake),
+      st("10:00", "Coffee", "Flat white. No caffeine after 12:00.", "Caffeine"),
+      st("12:00", "Lunch", "Target 45–55g protein & 600–750 kcal. Take Heights Vitals (2 caps) + Heights Biotic (1 cap).", "Meal"),
+      st("14:30", "Lymecycline", "As prescribed. No minerals 2 hours either side.", "Medication"),
+      st("17:00–17:30", "Dinner", "Target 45–55g protein & 600–750 kcal.", "Meal"),
+      st("18:30", "Huel", "Huel Lite 1 bottle.", "Top-up", FIXED.huel),
+      st("19:30", "Night stack", "Heights Magnesium 300mg + Glycine 3g + Collagen 10–15g.", "Sleep", FIXED.collagen),
+      st("20:30", "Bed", "In bed. Low light. Aim asleep by 21:30.", "Sleep")
+    ],
+    B: [
+      st("06:00", "Hydrate", "500ml water.", "Hydration"),
+      st("07:00–08:00", "Gym", "Follow physio plan. Heavy compounds where safe.", "Training"),
+      st("08:30", "Post-workout", "Whey 40g powder + Creatine 5g (water only).", "Nutrition", FIXED.shake),
+      st("10:00", "Coffee", "Flat white. No caffeine after 12:00.", "Caffeine"),
+      st("12:00", "Lunch", "Target 45–55g protein & 600–750 kcal. Take Omega-3 (EPA+DHA total 1000–1500mg) + Vitamin D3 1000 IU + Vitamin C 500mg.", "Meal"),
+      st("14:30", "Lymecycline", "As prescribed. No minerals 2 hours either side.", "Medication"),
+      st("17:00–17:30", "Dinner", "Target 45–55g protein & 600–750 kcal.", "Meal"),
+      st("18:30", "Huel", "Huel Lite 1 bottle.", "Top-up", FIXED.huel),
+      st("19:30", "Night stack", "Magnesium glycinate 300mg + Glycine 3g + Collagen 10–15g.", "Sleep", FIXED.collagen),
+      st("20:30", "Bed", "In bed. Low light. Aim asleep by 21:30.", "Sleep")
+    ]
+  };
+
+  const FOOD = [
+    { id:"chicken_breast", name:"Chicken breast (cooked)", p100:31, c100:165 },
+    { id:"chicken_thigh",  name:"Chicken thigh (cooked)",  p100:26, c100:210 },
+    { id:"turkey",         name:"Turkey breast (cooked)",  p100:29, c100:160 },
+    { id:"salmon",         name:"Salmon",                  p100:20, c100:208 },
+    { id:"tuna",           name:"Tuna (in water)",         p100:26, c100:120 },
+    { id:"white_fish",     name:"White fish (cod/haddock)",p100:22, c100:105 },
+    { id:"prawns",         name:"Prawns",                  p100:24, c100:100 },
+    { id:"eggs",           name:"Eggs (whole)",            p100:13, c100:143 },
+    { id:"egg_whites",     name:"Egg whites",              p100:11, c100:52 },
+    { id:"greek_yogurt",   name:"Greek yogurt 0%",         p100:10, c100:59 },
+    { id:"cottage",        name:"Cottage cheese",          p100:12, c100:98 },
+    { id:"tofu",           name:"Tofu (firm)",             p100:14, c100:144 },
+    { id:"tempeh",         name:"Tempeh",                  p100:19, c100:193 },
+    { id:"lentils",        name:"Lentils (cooked)",        p100:9,  c100:116 },
+    { id:"chickpeas",      name:"Chickpeas (cooked)",      p100:9,  c100:164 }
+  ];
+
+  let state = load();
+  const $ = (id) => document.getElementById(id);
+
+  $("todayChip").textContent = new Date().toLocaleDateString(undefined, { weekday:"short", month:"short", day:"numeric" });
+
+  document.querySelectorAll(".navBtn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".navBtn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      showView(btn.dataset.view);
+    });
+  });
+
+  $("resetDayBtn").onclick = () => {
+    const k = dayKey();
+    state.checks[k] = Array(currentSteps().length).fill(false);
+    state.done[k] = false;
+    saveTodayToHistory();
+    save();
+    renderAll();
+  };
+
+  $("toggleWork").onclick = () => {
+    state.workMode = (state.workMode === "OFFICE") ? "WFH" : "OFFICE";
+    save();
+    renderAll();
+  };
+
+  $("togglePlan").onclick = () => {
+    state.planOverride = state.planOverride === "AUTO" ? "A" : state.planOverride === "A" ? "B" : "AUTO";
+    save();
+    renderAll();
+  };
+
+  $("saveMealsBtn").onclick = () => {
+    state.lunchP = clampInt($("lunchP").value, 0, 200, state.lunchP);
+    state.lunchC = clampInt($("lunchC").value, 0, 2000, state.lunchC);
+    state.dinnerP = clampInt($("dinnerP").value, 0, 200, state.dinnerP);
+    state.dinnerC = clampInt($("dinnerC").value, 0, 2000, state.dinnerC);
+    saveTodayToHistory();
+    save();
+    renderAll();
+  };
+
+  $("icsBtn").onclick = () => {
+    const ics = buildICS();
+    download("RohitRoutineReminders.ics", ics, "text/calendar");
+    alert("Downloaded .ics. Open it on your iPhone and add to Calendar. Ensure alerts are enabled.");
+  };
+
+  FOOD.forEach(f => {
+    const opt = document.createElement("option");
+    opt.value = f.id;
+    opt.textContent = f.name;
+    $("foodType").appendChild(opt);
+  });
+
+  const updateEstimator = () => {
+    const f = FOOD.find(x => x.id === $("foodType").value) || FOOD[0];
+    const g = parseFloat($("portionG").value || "0");
+    const p = Math.round((f.p100 * g) / 100);
+    const c = Math.round((f.c100 * g) / 100);
+    $("portionProtein").textContent = `${p}g`;
+    $("portionCalories").textContent = `${c} kcal`;
+  };
+  $("foodType").onchange = updateEstimator;
+  $("portionG").oninput = updateEstimator;
+  updateEstimator();
+
+  $("addToLunchBtn").onclick = () => {
+    const f = FOOD.find(x => x.id === $("foodType").value) || FOOD[0];
+    const g = parseFloat($("portionG").value || "0");
+    const p = Math.round((f.p100 * g) / 100);
+    const c = Math.round((f.c100 * g) / 100);
+    state.lunchP = clampInt(state.lunchP + p, 0, 999, state.lunchP);
+    state.lunchC = clampInt(state.lunchC + c, 0, 9999, state.lunchC);
+    saveTodayToHistory(); save(); renderAll();
+    alert(`Added to Lunch: +${p}g protein, +${c} kcal`);
+  };
+
+  $("addToDinnerBtn").onclick = () => {
+    const f = FOOD.find(x => x.id === $("foodType").value) || FOOD[0];
+    const g = parseFloat($("portionG").value || "0");
+    const p = Math.round((f.p100 * g) / 100);
+    const c = Math.round((f.c100 * g) / 100);
+    state.dinnerP = clampInt(state.dinnerP + p, 0, 999, state.dinnerP);
+    state.dinnerC = clampInt(state.dinnerC + c, 0, 9999, state.dinnerC);
+    saveTodayToHistory(); save(); renderAll();
+    alert(`Added to Dinner: +${p}g protein, +${c} kcal`);
+  };
+
+  $("heightsStart").value = state.heightsStart;
+  $("heightsDays").value = state.heightsDays;
+  $("targetProtein").value = state.targetProtein;
+  $("targetCalories").value = state.targetCalories;
+
+  $("saveSettingsBtn").onclick = () => {
+    state.heightsStart = $("heightsStart").value || isoToday();
+    state.heightsDays = clampInt($("heightsDays").value, 1, 365, 20);
+    state.targetProtein = clampInt($("targetProtein").value, 80, 260, 170);
+    state.targetCalories = clampInt($("targetCalories").value, 1600, 3500, 2300);
+    save(); renderAll();
+    alert("Settings saved ✅");
+  };
+
+  $("wipeAllBtn").onclick = () => {
+    if (!confirm("This will delete all app data stored on this device. Continue?")) return;
+    localStorage.removeItem(KEY);
+    state = { ...DEFAULTS, heightsStart: isoToday() };
+    save(); renderAll();
+  };
+
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+
+  renderAll(); showView("Home");
+
+  function renderAll(){
+    ensureChecks();
+    $("toggleWork").textContent = WORK[state.workMode].label;
+    $("toggleWork").classList.toggle("active", state.workMode === "OFFICE");
+
+    const mode = currentPlan();
+    $("togglePlan").textContent =
+      state.planOverride === "AUTO" ? `Auto Plan (${mode === "A" ? "Plan A" : "Plan B"})`
+      : state.planOverride === "A" ? "Plan A (Forced)"
+      : "Plan B (Forced)";
+    $("togglePlan").classList.toggle("active", mode === "A");
+
+    const cd = heightsCountdown();
+    $("countdownPill").textContent = cd.statusText;
+
+    $("headerSub").innerHTML = `${WORK[state.workMode].note}<br/><b>${mode === "A" ? "Plan A (Heights)" : "Plan B (After Heights)"}</b> • Targets <b>${state.targetCalories} kcal</b> • <b>${state.targetProtein}g</b>`;
+
+    $("lunchP").value = state.lunchP; $("lunchC").value = state.lunchC;
+    $("dinnerP").value = state.dinnerP; $("dinnerC").value = state.dinnerC;
+
+    const totals = computedTotals();
+    $("proteinVal").textContent = `${totals.p}g`;
+    $("calVal").textContent = `${totals.c} kcal`;
+
+    const pPct = Math.min(100, Math.round((totals.p / state.targetProtein) * 100));
+    const cPct = Math.min(100, Math.round((totals.c / state.targetCalories) * 100));
+    $("proteinBar").style.width = pPct + "%";
+    $("calBar").style.width = cPct + "%";
+    $("proteinBarLabel").textContent = `${totals.p} / ${state.targetProtein}g`;
+    $("calBarLabel").textContent = `${totals.c} / ${state.targetCalories}`;
+
+    renderTimeline(mode);
+    renderDashboard();
+  }
+
+  function renderTimeline(mode){
+    const k = dayKey();
+    const steps = STEPS[mode];
+    const checks = state.checks[k];
+    const t = $("timeline");
+    t.innerHTML = "";
+
+    steps.forEach((x, idx) => {
+      const stepEl = document.createElement("div");
+      stepEl.className = "step";
+
+      const checkEl = document.createElement("div");
+      checkEl.className = "check" + (checks[idx] ? " checked" : "");
+      checkEl.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.95)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      checkEl.onclick = () => {
+        checks[idx] = !checks[idx];
+        state.checks[k] = checks;
+        state.done[k] = checks.every(Boolean);
+        saveTodayToHistory(); save(); renderAll();
+      };
+
+      const main = document.createElement("div");
+      main.className = "stepMain";
+
+      const tr = document.createElement("div");
+      tr.className = "timeRow";
+      tr.innerHTML = `<div class="time">${x.time} · ${x.title}</div><div class="tag">${x.tag}</div>`;
+
+      const desc = document.createElement("div");
+      desc.className = "desc";
+      desc.textContent = x.desc;
+
+      main.appendChild(tr);
+      main.appendChild(desc);
+
+      if (x.fixed){
+        const macro = document.createElement("div");
+        macro.className = "macro";
+        macro.appendChild(pill(`${x.fixed.p}g protein`));
+        macro.appendChild(pill(`${x.fixed.c} kcal`));
+        main.appendChild(macro);
+      }
+
+      stepEl.appendChild(checkEl);
+      stepEl.appendChild(main);
+      t.appendChild(stepEl);
+    });
+  }
+
+  function renderDashboard(){
+    const last7 = getLastNDays(7);
+    const items = last7.map(d => state.history[d] || { p: 0, c: 0, done: false });
+
+    const doneCount = items.filter(x => x.done).length;
+    const avgP = Math.round(items.reduce((a,b)=>a+b.p,0) / 7);
+    const avgC = Math.round(items.reduce((a,b)=>a+b.c,0) / 7);
+
+    $("daysDone").textContent = `${doneCount}/7`;
+    $("avgProtein").textContent = `${avgP}g`;
+    $("avgCalories").textContent = `${avgC} kcal`;
+    $("streak").textContent = `${calcStreak()} days`;
+
+    $("dashSub").textContent = `Last 7 days ending ${new Date().toLocaleDateString(undefined,{month:"short",day:"numeric"})}`;
+
+    const maxP = Math.max(state.targetProtein, ...items.map(x=>x.p), 1);
+    const chart = $("chart");
+    const w = chart.clientWidth || 600;
+    const h = 120;
+    const pad = 10;
+    const bw = Math.floor((w - pad*2) / 7) - 6;
+
+    const bars = items.map((x,i) => {
+      const xPos = pad + i*(bw+6);
+      const bh = Math.round((x.p / maxP) * h);
+      const yPos = 130 - bh;
+      const doneDot = x.done ? `<circle cx="${xPos + bw/2}" cy="22" r="5" fill="rgba(56,210,122,.95)"/>` : "";
+      return `<rect x="${xPos}" y="${yPos}" width="${bw}" height="${bh}" rx="8" fill="url(#grad)" opacity="0.95"/>${doneDot}`;
+    }).join("");
+
+    const labels = last7.map((d,i)=> {
+      const xPos = pad + i*(bw+6) + bw/2;
+      const day = new Date(d + "T00:00:00").toLocaleDateString(undefined,{weekday:"short"}).slice(0,2);
+      return `<text x="${xPos}" y="148" text-anchor="middle" fill="rgba(167,179,214,.9)" font-size="11" font-weight="800">${day}</text>`;
+    }).join("");
+
+    chart.innerHTML = `<svg width="100%" height="160" viewBox="0 0 ${w} 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7C5CFF"/><stop offset="100%" stop-color="#20D3FF"/></linearGradient></defs>${bars}${labels}</svg>`;
+  }
+
+  function heightsCountdown(){
+    const start = new Date(state.heightsStart + "T00:00:00");
+    const days = state.heightsDays;
+    const now = new Date();
+    const day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diffDays = Math.floor((day0 - start) / (1000*60*60*24));
+    const dayNum = diffDays + 1;
+    const remaining = Math.max(0, days - dayNum + 1);
+    if (remaining <= 0) return { remaining: 0, statusText: "Heights: ended → Plan B" };
+    return { remaining, statusText: `Heights: ${remaining} days left (auto Plan A)` };
+  }
+
+  function currentPlan(){
+    if (state.planOverride === "A") return "A";
+    if (state.planOverride === "B") return "B";
+    return heightsCountdown().remaining > 0 ? "A" : "B";
+  }
+
+  function currentSteps(){ return STEPS[currentPlan()]; }
+
+  function computedTotals(){
+    const fixedP = FIXED.shake.p + FIXED.huel.p + FIXED.collagen.p;
+    const fixedC = FIXED.shake.c + FIXED.huel.c + FIXED.collagen.c;
+    return { p: fixedP + state.lunchP + state.dinnerP, c: fixedC + state.lunchC + state.dinnerC };
+  }
+
+  function saveTodayToHistory(){
+    const k = dayKey();
+    const t = computedTotals();
+    state.history[k] = { p: t.p, c: t.c, done: !!state.done[k] };
+  }
+
+  function buildICS(){
+    const mode = currentPlan();
+    const dt = new Date();
+    const y = dt.getFullYear();
+    const m = String(dt.getMonth()+1).padStart(2,"0");
+    const d = String(dt.getDate()).padStart(2,"0");
+    const dtDate = `${y}${m}${d}`;
+    const events = [
+      { time:"060000", title:"Hydrate", desc:"500ml water." },
+      { time:"083000", title:"Post-workout shake", desc:"Whey 40g powder + Creatine 5g." },
+      { time:"100000", title:"Coffee", desc:"Flat white. No caffeine after 12:00." },
+      { time:"120000", title:"Lunch", desc: mode === "A" ? "Lunch target 50g protein, 600–750 kcal. Heights Vitals (2 caps) + Biotic (1 cap)." : "Lunch target 50g protein, 600–750 kcal. Omega-3 + Vitamin D3 1000 IU + Vitamin C 500mg." },
+      { time:"143000", title:"Lymecycline", desc:"As prescribed. No minerals 2 hours either side." },
+      { time:"170000", title:"Dinner", desc:"Dinner target 50g protein, 600–750 kcal." },
+      { time:"183000", title:"Huel Lite", desc:"Huel Lite bottle (25g protein, 190 kcal)." },
+      { time:"193000", title:"Night stack", desc: mode === "A" ? "Heights Magnesium 300mg + Glycine 3g + Collagen 10–15g." : "Magnesium glycinate 300mg + Glycine 3g + Collagen 10–15g." },
+      { time:"203000", title:"Bed", desc:"In bed. Low light. Aim asleep by 21:30." }
+    ];
+    const header = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RohitRoutine//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+    const footer = ["END:VCALENDAR"];
+    const vevents = events.map((e,i)=>{
+      const uid = `${dtDate}-${e.time}-${i}@rohit-routine`;
+      return ["BEGIN:VEVENT",`UID:${uid}`,`DTSTART:${dtDate}T${e.time}`,"RRULE:FREQ=DAILY",`SUMMARY:${escICS(e.title)}`,`DESCRIPTION:${escICS(e.desc)}`,"BEGIN:VALARM","TRIGGER:-PT0M","ACTION:DISPLAY",`DESCRIPTION:${escICS(e.title)}`,"END:VALARM","END:VEVENT"].join("\n");
+    });
+    return header.join("\n") + "\n" + vevents.join("\n") + "\n" + footer.join("\n");
+  }
+
+  function st(time,title,desc,tag,fixed=null){ return {time,title,desc,tag,fixed}; }
+  function pill(text){ const d=document.createElement("div"); d.className="pill"; d.textContent=text; return d; }
+  function isoToday(){ return new Date().toISOString().slice(0,10); }
+  function dayKey(){ return new Date().toISOString().slice(0,10); }
+  function clampInt(v,min,max,f){ const n=parseInt(v,10); if(Number.isNaN(n)) return f; return Math.max(min, Math.min(max,n)); }
+  function escICS(str){ return String(str).replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;"); }
+  function download(filename,content,mime){ const blob=new Blob([content],{type:mime}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); }
+
+  function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||"null"); return s?{...DEFAULTS,...s}:{...DEFAULTS}; }catch{ return {...DEFAULTS}; } }
+  function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+
+  function ensureChecks(){
+    const k=dayKey();
+    const steps=currentSteps().length;
+    if(!state.checks[k] || state.checks[k].length!==steps){
+      state.checks[k]=Array(steps).fill(false);
+      if(state.done[k]==null) state.done[k]=false;
+      saveTodayToHistory(); save();
+    }
+  }
+
+  function getLastNDays(n){
+    const out=[]; const now=new Date();
+    for(let i=n-1;i>=0;i--){ const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i); out.push(d.toISOString().slice(0,10)); }
+    return out;
+  }
+
+  function calcStreak(){
+    let s=0;
+    for(let i=0;i<365;i++){
+      const d=new Date(); d.setDate(d.getDate()-i);
+      const k=d.toISOString().slice(0,10);
+      if(state.history[k]?.done) s++; else break;
+    }
+    return s;
+  }
+
+  function showView(name){
+    $("viewHome").classList.toggle("hidden", name!=="Home");
+    $("viewEstimator").classList.toggle("hidden", name!=="Estimator");
+    $("viewDashboard").classList.toggle("hidden", name!=="Dashboard");
+    $("viewSettings").classList.toggle("hidden", name!=="Settings");
+  }
+})();
+</script>
+</body>
+</html>
